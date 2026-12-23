@@ -6,88 +6,131 @@
   <title>Zakhele Sithole | Nedbank Cloud Learnership Portfolio 2026</title>
   <style>
     :root {
-      --ink: #17223d;
-      --muted: #52617b;
-      --green: #6540be;
-      --lime: #f9ce69;
-      --paper: #f5f6fc;
-      --line: #dce2f0;
-      --navy: #121b36;
-      --violet: #7754da;
-      --teal: #007c83;
-      --orange: #c46a22;
+      --bg: #05070f;
+      --panel: #0d1528;
+      --line: #1d2a48;
+      --ink: #eaf2ff;
+      --muted: #8fa3c8;
+      --cyan: #22e1ff;
+      --teal: #2dd4bf;
+      --blue: #60a5fa;
+      --indigo: #818cf8;
+      --violet: #a855f7;
+      --magenta: #f472b6;
+      --lime: #a3e635;
+      --gold: #fbbf24;
+      --orange: #fb923c;
     }
     html { scroll-behavior: smooth; }
+    ::selection { background: rgba(34,225,255,.35); color: #fff; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #070b16; }
+    ::-webkit-scrollbar-thumb { background: #1d2a48; border-radius: 8px; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.65;
-      background: radial-gradient(ellipse at top left, #eee8ff 0, transparent 36%), #f5f6fc;
       color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% -10%, rgba(34,225,255,.12), transparent 45%),
+        radial-gradient(ellipse at 95% 10%, rgba(168,85,247,.14), transparent 45%),
+        linear-gradient(180deg, #05070f 0%, #070b16 40%, #05070f 100%);
+      background-attachment: fixed;
     }
-    a { color: var(--green); overflow-wrap: anywhere; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(90,130,220,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90,130,220,.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 80%);
+    }
+    a { color: var(--cyan); overflow-wrap: anywhere; }
     header {
-      background: radial-gradient(ellipse at 83% 30%, #54398c 0, transparent 42%), linear-gradient(125deg, #121b36, #222451 62%, #352a66);
-      padding: 26px max(calc((100vw - 1180px)/2), 5vw) 40px;
       position: relative;
       overflow: hidden;
-      color: white;
+      color: var(--ink);
+      padding: 26px max(calc((100vw - 1180px)/2), 5vw) 40px;
+      background:
+        radial-gradient(ellipse at 18% -20%, rgba(34,225,255,.28), transparent 55%),
+        radial-gradient(ellipse at 85% 10%, rgba(168,85,247,.32), transparent 55%),
+        linear-gradient(160deg, #070b16 0%, #0c1228 45%, #170d30 100%);
+      border-bottom: 1px solid rgba(120,170,255,.18);
     }
     header:after {
       content: "";
       position: absolute;
-      width: 340px;
-      height: 340px;
-      border: 1px solid #ffffff17;
+      width: 420px; height: 420px;
+      border: 1px solid rgba(34,225,255,.18);
       border-radius: 50%;
-      right: -160px;
-      top: -125px;
+      right: -180px; top: -160px;
+      pointer-events: none;
+    }
+    header:before {
+      content: "";
+      position: absolute;
+      width: 260px; height: 260px;
+      border: 1px solid rgba(168,85,247,.22);
+      border-radius: 50%;
+      left: -100px; bottom: -140px;
       pointer-events: none;
     }
     .top {
-      border-bottom: 1px solid #ffffff25;
+      border-bottom: 1px solid rgba(120,170,255,.16);
       padding-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
+      position: relative;
+      z-index: 1;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .eyebrow {
       font-size: 11px;
       letter-spacing: .17em;
       font-weight: 800;
       text-transform: uppercase;
+      color: #9fb6ff;
     }
-    .top .eyebrow { color: #ddd7fc; }
+    .top .eyebrow { color: #9fb6ff; }
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(240px, .7fr);
       gap: 52px;
       margin: 40px 0 24px;
       align-items: center;
+      position: relative;
+      z-index: 1;
     }
-    .hero .eyebrow { color: #d5c5ff; }
+    .hero .eyebrow { color: var(--cyan); }
     .hero h1 {
       font-size: clamp(40px, 6vw, 76px);
       line-height: 1.04;
       margin: 14px 0;
       letter-spacing: -.055em;
+      background: linear-gradient(90deg, #ffffff 0%, #22e1ff 35%, #a855f7 70%, #f472b6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
     }
     .hero .role {
-      color: #f9ce69;
+      color: var(--gold);
       font-size: clamp(19px, 2.5vw, 28px);
       font-weight: 720;
       margin: 10px 0;
+      text-shadow: 0 0 26px rgba(251,191,36,.25);
     }
     .hero .intro {
       font-size: 17px;
-      color: #eceafa;
+      color: #c7d4ee;
       max-width: 650px;
     }
     .photo-panel {
@@ -103,11 +146,11 @@
       width: 100%;
       height: auto;
       aspect-ratio: 1/1.07;
-      border: 0;
+      border: 2px solid rgba(34,225,255,.5);
       border-radius: 30px;
-      background: linear-gradient(150deg, #8b6adc, #b7a4ef);
+      background: linear-gradient(150deg, #1b2a5c, #3b1d6e 55%, #0d3a4a);
       padding: 0;
-      box-shadow: 12px 12px 0 #f9ce69, 0 24px 58px #05081c60;
+      box-shadow: 0 0 0 6px rgba(34,225,255,.08), 0 0 40px rgba(34,225,255,.35), 0 24px 60px rgba(0,0,0,.6);
       position: relative;
       color: white;
       display: grid;
@@ -120,7 +163,7 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 35%;
-      border-radius: 30px;
+      border-radius: 28px;
       display: block;
     }
     .hero-cta {
@@ -133,14 +176,18 @@
       font-weight: 750;
       text-decoration: none;
       border-radius: 10px;
-      background: #f9ce69;
-      color: #202038;
+      background: linear-gradient(90deg, #22e1ff, #a855f7);
+      color: #05070f;
       padding: 12px 18px;
+      box-shadow: 0 0 24px rgba(34,225,255,.35);
+      transition: transform .15s ease, box-shadow .15s ease;
     }
+    .hero-cta a:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(34,225,255,.55); }
     .hero-cta a.secondary {
-      background: #ffffff15;
-      border: 1px solid #ffffff40;
-      color: #fff;
+      background: rgba(120,170,255,.08);
+      border: 1px solid rgba(120,170,255,.4);
+      color: #eaf2ff;
+      box-shadow: none;
     }
     .links {
       display: flex;
@@ -150,11 +197,17 @@
       align-items: center;
     }
     .links .profile-link {
-      border: 1px solid #ffffff3a;
+      border: 1px solid rgba(120,170,255,.35);
       border-radius: 8px;
-      color: #fff;
+      color: #dbe6ff;
       padding: 6px 11px;
       text-decoration: none;
+      background: rgba(120,170,255,.06);
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .links .profile-link:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(34,225,255,.3);
     }
     .tags {
       display: flex;
@@ -163,34 +216,44 @@
       margin-top: 18px;
     }
     .tag {
-      border: 0;
-      background: #ece6ff;
-      color: #4e3297;
+      border: 1px solid rgba(34,225,255,.4);
+      background: rgba(34,225,255,.08);
+      color: #a5f3ff;
       font-weight: 700;
       font-size: 12px;
       letter-spacing: .01em;
       padding: 5px 12px;
       border-radius: 99px;
     }
-    .hero .tag, header > .tags .tag {
-      color: #eae2ff;
-      background: #ffffff17;
-      border: 1px solid #ffffff20;
+    .hero .tag:nth-child(1), header > .tags .tag:nth-child(1) {
+      color: #a5f3ff;
+      border-color: rgba(34,225,255,.45);
+      background: rgba(34,225,255,.08);
     }
-    .hero .tag:nth-child(2) { color: #aef6ed; }
-    .hero .tag:nth-child(3) { color: #ffe0a1; }
+    .hero .tag:nth-child(2), header > .tags .tag:nth-child(2) {
+      color: #d8b4fe;
+      border-color: rgba(168,85,247,.45);
+      background: rgba(168,85,247,.08);
+    }
+    .hero .tag:nth-child(3), header > .tags .tag:nth-child(3) {
+      color: #f9a8d4;
+      border-color: rgba(244,114,182,.45);
+      background: rgba(244,114,182,.08);
+    }
     .summary-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1px;
-      background: #ffffff25;
-      border: 1px solid #ffffff25;
+      background: rgba(120,170,255,.18);
+      border: 1px solid rgba(120,170,255,.2);
       border-radius: 15px;
       overflow: hidden;
       margin-top: 25px;
+      position: relative;
+      z-index: 1;
     }
     .summary-strip div {
-      background: #242544;
+      background: rgba(10,16,32,.85);
       padding: 16px 20px;
     }
     .summary-strip strong {
@@ -199,10 +262,7 @@
       font-size: 22px;
       letter-spacing: -.025em;
     }
-    .summary-strip span {
-      color: #d8d6e8;
-      font-size: 12px;
-    }
+    .summary-strip span { color: var(--muted); font-size: 12px; }
     .layout {
       max-width: 1250px;
       margin: auto;
@@ -210,46 +270,51 @@
       grid-template-columns: 218px minmax(0, 1fr);
       gap: 25px;
       padding: 30px 24px 50px;
+      position: relative;
+      z-index: 1;
     }
     nav {
       position: sticky;
       top: 16px;
       align-self: start;
-      background: #fff;
-      border: 1px solid #e1e4f0;
+      background: rgba(13,21,40,.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(120,170,255,.18);
       border-radius: 18px;
       padding: 17px;
-      box-shadow: 0 8px 24px #20254f08;
+      box-shadow: 0 8px 30px rgba(0,0,0,.4);
     }
-    nav .eyebrow {
-      color: #7355c2;
-      margin: 5px 8px 10px;
-    }
+    nav .eyebrow { color: var(--cyan); margin: 5px 8px 10px; }
     nav a {
       display: block;
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
       padding: 9px 10px;
-      color: #3d4760;
+      color: #a9b9d8;
       border-radius: 6px;
+      transition: background .15s ease, color .15s ease;
     }
     nav a:hover, nav a.active {
-      background: #eee7fd;
-      color: #5732af;
+      background: rgba(34,225,255,.1);
+      color: #eaf2ff;
+      box-shadow: inset 0 0 0 1px rgba(34,225,255,.25);
     }
     main { min-width: 0; }
     section {
-      --accent: #7554d0;
-      background: white;
-      border: 1px solid #e2e5f1;
+      --accent: #22e1ff;
+      background: linear-gradient(180deg, rgba(17,26,50,.82), rgba(9,14,28,.9));
+      border: 1px solid rgba(120,170,255,.16);
       border-radius: 20px;
       padding: 30px;
       margin: 0 0 22px;
-      box-shadow: 0 7px 24px #282b5908;
+      box-shadow: 0 10px 40px rgba(0,0,0,.35);
       position: relative;
       overflow: hidden;
       scroll-margin-top: 20px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     section:before {
       content: "";
@@ -258,21 +323,22 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
-      background: var(--accent);
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent 85%);
+      box-shadow: 0 0 14px var(--accent);
     }
-    #about { --accent: #8764d9; }
-    #journey { --accent: #0c9e98; }
-    #skills { --accent: #507edb; }
-    #capstone { --accent: #edab47; }
-    #labs { --accent: #159f9e; }
-    #certs { --accent: #a36add; }
-    #courses { --accent: #4976c9; }
-    #journal { --accent: #d982aa; }
-    #growth { --accent: #0d9c88; }
-    #close { --accent: #e39e43; }
+    #about { --accent: #22e1ff; }
+    #journey { --accent: #34d399; }
+    #skills { --accent: #60a5fa; }
+    #capstone { --accent: #fbbf24; }
+    #labs { --accent: #2dd4bf; }
+    #certs { --accent: #a855f7; }
+    #courses { --accent: #818cf8; }
+    #journal { --accent: #f472b6; }
+    #growth { --accent: #4ade80; }
+    #close { --accent: #fb923c; }
     .num {
-      color: #6540be;
+      color: var(--cyan);
       font-weight: 800;
       font-size: 11px;
       letter-spacing: .16em;
@@ -282,58 +348,54 @@
       letter-spacing: -.03em;
       line-height: 1.12;
       margin: 8px 0 18px;
+      color: #f2f7ff;
     }
     h3 {
       font-size: 17px;
-      color: #202e4d;
+      color: #e6eeff;
       margin: 0 0 8px;
     }
-    p { margin: 8px 0 14px; }
-    .hint {
-      color: #52617b;
-      font-size: 14px;
-    }
-    .section-lead {
-      color: #52617b;
-      font-size: 15px;
-    }
+    p { margin: 8px 0 14px; color: #c3d2ec; }
+    .section-lead { color: var(--muted); font-size: 15px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 15px;
     }
     .tile {
-      background: #f8f9fe;
-      border: 1px solid #e3e7f3;
+      background: rgba(13,22,42,.72);
+      border: 1px solid rgba(120,170,255,.14);
       border-radius: 15px;
       padding: 20px;
     }
     .tile:nth-child(4n+2) {
-      background: #edfaf8;
-      border-color: #d5eeea;
+      background: rgba(13,40,44,.6);
+      border-color: rgba(45,212,191,.25);
     }
     .tile:nth-child(4n+3) {
-      background: #fff5e5;
-      border-color: #f5e5c5;
+      background: rgba(44,32,12,.55);
+      border-color: rgba(251,191,36,.25);
     }
     .tile:nth-child(4n+4) {
-      background: #f5efff;
-      border-color: #e7dbfa;
+      background: rgba(34,16,54,.6);
+      border-color: rgba(168,85,247,.25);
     }
     .tile p { font-size: 14px; }
     .tile p:last-child { margin-bottom: 0; }
     .callout {
-      background: #fff2d9;
-      border-left: 4px solid #dc9839;
-      color: #563e20;
+      background: rgba(251,191,36,.08);
+      border-left: 3px solid var(--gold);
+      color: #f5e2b8;
       padding: 14px 17px;
       margin: 14px 0;
       border-radius: 8px;
+      box-shadow: 0 0 24px rgba(251,191,36,.08);
     }
     .tablewrap {
-      border: 1px solid #e2e7f2;
+      border: 1px solid rgba(120,170,255,.16);
       border-radius: 12px;
       overflow-x: auto;
+      background: rgba(8,12,24,.5);
     }
     table {
       width: 100%;
@@ -344,34 +406,29 @@
     th, td {
       text-align: left;
       padding: 12px;
-      border-bottom: 1px solid #e8eaf3;
+      border-bottom: 1px solid rgba(120,170,255,.1);
       vertical-align: top;
     }
     th {
-      background: #eeedf9;
-      color: #45317e;
+      background: rgba(34,225,255,.08);
+      color: #9befff;
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: .04em;
     }
-    td:first-child { font-weight: 650; }
+    td { color: #c7d4ee; }
+    td:first-child { font-weight: 650; color: #eaf2ff; }
     tr:last-child td { border-bottom: none; }
-    tbody tr:nth-child(even) { background: #f9faff; }
-    .timeline {
-      display: grid;
-      gap: 14px;
-    }
-    .timeline .tile {
-      position: relative;
-      padding-left: 68px;
-    }
+    tbody tr:nth-child(even) { background: rgba(120,170,255,.04); }
+    .timeline { display: grid; gap: 14px; }
+    .timeline .tile { position: relative; padding-left: 68px; }
     .timeline .tile:before {
       content: attr(data-step);
       position: absolute;
       left: 17px;
       top: 19px;
-      background: #126b78;
-      color: white;
+      background: linear-gradient(135deg, #22e1ff, #a855f7);
+      color: #05070f;
       width: 34px;
       height: 34px;
       border-radius: 12px;
@@ -379,6 +436,7 @@
       place-items: center;
       font-size: 13px;
       font-weight: 800;
+      box-shadow: 0 0 18px rgba(34,225,255,.4);
     }
     .skill-pills {
       display: grid;
@@ -390,17 +448,20 @@
       border-radius: 13px;
       padding: 14px;
       font-weight: 700;
-      background: #eae7ff;
-      color: #49368a;
+      background: rgba(34,225,255,.08);
+      color: #a5f3ff;
+      border: 1px solid rgba(34,225,255,.22);
       font-size: 13px;
     }
     .skill-pills div:nth-child(2n) {
-      background: #dff5f2;
-      color: #176a69;
+      background: rgba(168,85,247,.1);
+      color: #d8b4fe;
+      border-color: rgba(168,85,247,.28);
     }
     .skill-pills div:nth-child(3n) {
-      background: #fff0d7;
-      color: #80511e;
+      background: rgba(251,191,36,.08);
+      color: #fde68a;
+      border-color: rgba(251,191,36,.25);
     }
     .cert-icon {
       display: inline-grid;
@@ -408,37 +469,26 @@
       width: 46px;
       height: 46px;
       border-radius: 12px;
-      background: #fee4b5;
-      color: #855014;
+      background: rgba(251,191,36,.15);
+      color: #fde68a;
+      border: 1px solid rgba(251,191,36,.35);
+      box-shadow: 0 0 22px rgba(251,191,36,.15);
       font-size: 23px;
       margin: 0 0 10px;
     }
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0;
-    }
-    .project-links a {
-      padding: 8px 12px;
-      border: 1px solid #cfc4f1;
-      border-radius: 9px;
-      font-weight: 700;
-      text-decoration: none;
-      background: #f6f1ff;
-      font-size: 13px;
-    }
     footer {
       text-align: center;
-      color: #586684;
+      color: var(--muted);
       padding: 0 15px 30px;
       font-size: 12px;
+      position: relative;
+      z-index: 1;
     }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer .foot-sep { margin: 0 6px; opacity: .6; }
     @media (max-width: 850px) {
-      .layout {
-        grid-template-columns: 1fr;
-        padding: 15px 13px;
-      }
+      .layout { grid-template-columns: 1fr; padding: 15px 13px; }
       nav {
         position: sticky;
         top: 0;
@@ -448,29 +498,17 @@
         overflow-x: auto;
         padding: 9px;
         gap: 5px;
-        box-shadow: 0 4px 12px #17223d14;
+        box-shadow: 0 4px 16px rgba(0,0,0,.5);
       }
       nav .eyebrow { display: none; }
-      .hero {
-        grid-template-columns: minmax(0, 1fr) 220px;
-        gap: 22px;
-      }
+      .hero { grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; }
       header { padding: 20px 25px 32px; }
       section { scroll-margin-top: 70px; }
       .skill-pills { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 560px) {
-      .hero {
-        grid-template-columns: 1fr;
-        margin: 25px 0;
-        gap: 25px;
-      }
-      .photo-panel {
-        grid-row: auto;
-        justify-items: center;
-        max-width: 230px;
-        justify-self: start;
-      }
+      .hero { grid-template-columns: 1fr; margin: 25px 0; gap: 25px; }
+      .photo-panel { grid-row: auto; justify-items: center; max-width: 230px; justify-self: start; }
       .hero h1 { font-size: 46px; }
       .summary-strip div { padding: 11px 9px; }
       .summary-strip strong { font-size: 17px; }
@@ -481,33 +519,48 @@
       .top { gap: 12px; }
     }
     @media print {
-      body { background: white; }
+      body { background: white; color: #17223d; }
+      body::before { display: none; }
       header {
         background: white !important;
         color: #17223d;
         padding: 10px 0;
+        border-bottom: 1px solid #ccc;
       }
+      header:after, header:before { display: none; }
       .hero { grid-template-columns: 1fr 130px; gap: 16px; }
-      .hero h1 { font-size: 38px; }
+      .hero h1 {
+        font-size: 38px;
+        background: none !important;
+        color: #17223d !important;
+        -webkit-text-fill-color: #17223d !important;
+      }
       .hero .role, .hero .intro, .hero .eyebrow, .top .eyebrow, .links .profile-link {
         color: #17223d !important;
+        text-shadow: none !important;
       }
-      .avatar { width: 120px; box-shadow: none; }
-      .hero-cta, .summary-strip { display: none !important; }
+      .avatar { width: 120px; box-shadow: none; border: 1px solid #777; background: white; color: #17223d; }
+      .hero-cta, .summary-strip, nav { display: none !important; }
       section {
         box-shadow: none;
         break-inside: auto;
         padding: 18px;
+        background: white;
+        border: 1px solid #ccc;
       }
-      .tile { break-inside: avoid; }
+      section:before { display: none; }
+      .tile { break-inside: avoid; background: #f7f7f7 !important; border-color: #ddd !important; }
+      .tile p, .tile h3, p, td, th, .section-lead { color: #17223d !important; }
       .tablewrap { overflow: visible; }
       table { min-width: 0; }
-      nav { display: none !important; }
       .layout { display: block; }
-      .hero .tag, header > .tags .tag {
-        color: #17223d;
-        border: 1px solid #888;
-      }
+      .hero .tag, header > .tags .tag { color: #17223d; border: 1px solid #888; background: white; }
+      .skill-pills div { background: #eee !important; color: #333 !important; border-color: #ccc !important; }
+      th { background: #eee !important; color: #333 !important; }
+      .callout { background: #f5f5f5; color: #333; border-left-color: #999; }
+      .cert-icon { background: #eee; color: #333; border-color: #ccc; box-shadow: none; }
+      .num { color: #333; }
+      footer a { color: #17223d; }
     }
   </style>
 </head>
@@ -518,7 +571,7 @@
     <div class="brand">
       <div>
         <div class="eyebrow">Cloud Portfolio</div>
-        <small style="color:#e3def6">Nedbank Cloud Learnership · 2026</small>
+        <small style="color:#9fb6ff">Nedbank Cloud Learnership · 2026</small>
       </div>
     </div>
   </div>
@@ -536,13 +589,13 @@
         <a class="secondary" href="#growth">What’s next</a>
       </div>
       <div class="links">
-  <div class="link-item">
-    <a class="profile-link" href="https://github.com/zakhelesithole" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </div>
-  <div class="link-item">
-    <a class="profile-link" href="mailto:zakhelesthole0@gmail.com">Email ↗</a>
-  </div>
-</div>
+        <div class="link-item">
+          <a class="profile-link" href="https://github.com/zakhelesithole" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <div class="link-item">
+          <a class="profile-link" href="mailto:zakhelesthole0@gmail.com">Email ↗</a>
+        </div>
+      </div>
       <div class="tags">
         <span class="tag">AWS Cloud</span>
         <span class="tag">Cloud engineering</span>
@@ -550,11 +603,11 @@
       </div>
     </div>
 
-  <div class="photo-panel">
-  <div class="avatar" aria-label="Zakhele Sithole">
-    <img src="zak.png" alt="Zakhele Sithole">
-  </div>
-</div>
+    <div class="photo-panel">
+      <div class="avatar" aria-label="Zakhele Sithole">
+        <img src="zak.png" alt="Zakhele Sithole">
+      </div>
+    </div>
   </div>
 
   <div class="summary-strip">
@@ -567,8 +620,8 @@
       <span>Career direction</span>
     </div>
     <div>
-      <strong>AWS Cloud Quest</strong>
-      <span>Current badge</span>
+      <strong>AWS → Azure</strong>
+      <span>Cloud stack</span>
     </div>
   </div>
 </header>
@@ -610,7 +663,7 @@
     <section id="journey">
       <div class="num">02 / SIX-MONTH JOURNEY</div>
       <h2>My learning journey</h2>
-      <p class="hint">A six-month snapshot of my development through the Nedbank Cloud Learnership. I will continue adding specific milestones and evidence as they are available.</p>
+      <p class="section-lead">A six-month snapshot of my development through the Nedbank Cloud Learnership.</p>
       <div class="timeline">
         <div class="tile" data-step="01">
           <h3>Building my cloud foundation</h3>
@@ -622,7 +675,7 @@
         </div>
         <div class="tile" data-step="03">
           <h3>Cloud learning achievement</h3>
-          <p>My current achievement is an AWS Cloud Quest digital badge. It represents one part of my learning journey. I will add the exact badge title and verification link, along with further approved evidence as I earn it.</p>
+          <p>My current achievement is an AWS Cloud Quest digital badge. It represents one part of my learning journey.</p>
         </div>
         <div class="tile" data-step="04">
           <h3>My next milestone</h3>
@@ -634,7 +687,7 @@
     <section id="skills">
       <div class="num">03 / TECHNICAL CAPABILITY</div>
       <h2>Skills I am developing</h2>
-      <p class="section-lead">These are the cloud and professional skills I am developing during my Nedbank Cloud Learnership. I will add specific examples and approved evidence as I gain more practical experience.</p>
+      <p class="section-lead">These are the cloud and professional skills I am developing during my Nedbank Cloud Learnership.</p>
       <div class="skill-pills">
         <div>Cloud fundamentals</div>
         <div>AWS services</div>
@@ -664,27 +717,27 @@
             <tr>
               <td>Cloud architecture</td>
               <td>Learning how cloud services fit together to meet security, reliability, performance and cost requirements.</td>
-              <td>Add a practice architecture or approved project example.</td>
+              <td>Practice architecture and project work.</td>
             </tr>
             <tr>
               <td>Networking &amp; security</td>
               <td>Developing knowledge of cloud networking, VPCs, subnets, routing, IAM and access control.</td>
-              <td>Add relevant lab or learning evidence.</td>
+              <td>Lab and learning exercises.</td>
             </tr>
             <tr>
               <td>Automation</td>
               <td>Exploring how automation can make cloud operations more consistent and efficient.</td>
-              <td>Add a practical example when completed and approved.</td>
+              <td>Practical automation exercises.</td>
             </tr>
             <tr>
               <td>Cloud data concepts</td>
               <td>Building an understanding of cloud-based data services and how they support business needs.</td>
-              <td>Add a course, lab or project example when available.</td>
+              <td>Learning notes and course material.</td>
             </tr>
             <tr>
               <td>Professional skills</td>
               <td>Problem-solving, continuous learning, documentation, teamwork and communication.</td>
-              <td>Examples from learnership activities, feedback and project work.</td>
+              <td>Learnership activities, feedback and project work.</td>
             </tr>
           </tbody>
         </table>
@@ -695,43 +748,40 @@
       <div class="num">04 / PROJECT WORK</div>
       <h2>Cloud project work &amp; documentation</h2>
       <div class="callout">
-        <b>Current status:</b> Capstone evidence and links have not yet been added. This section is ready for the approved project material when it becomes available.
+        <b>Capstone project:</b> Cloud-Based Transaction Insights and Risk Monitoring System — FinTrust Bank SA capstone, completed during my six-month AWS training.
       </div>
       <div class="grid">
         <div class="tile">
           <h3>Project overview</h3>
-          <p>Explain the problem or learning objective, the purpose of the solution and the requirements it was designed to address. Use only information approved for a portfolio.</p>
+          <p>For my capstone I built a cloud-based transaction insights and risk monitoring system for FinTrust Bank SA. The goal was to ingest transaction data, surface useful insights and flag potentially risky activity so that decisions could be made faster and with more confidence.</p>
         </div>
         <div class="tile">
           <h3>My contribution</h3>
-          <p>Describe my own role accurately, including the tasks I completed, the areas I supported and whether the work was guided or completed independently.</p>
+          <p>I worked through the full delivery cycle — from understanding the problem and requirements, to designing the cloud architecture, building the data flow, setting up monitoring and alerting, and documenting the solution. The project was part of my guided AWS training, and I can explain exactly which parts I built independently.</p>
         </div>
         <div class="tile">
           <h3>Architecture &amp; technologies</h3>
-          <p>Add a simplified, approved architecture diagram and explain the purpose of each service. Do not include internal system names, sensitive configurations or customer information.</p>
+          <p>The solution uses AWS cloud services for transaction data ingestion, storage, analysis and risk monitoring, with dashboards and alerts to highlight anomalies.</p>
         </div>
         <div class="tile">
           <h3>Outcome &amp; learning</h3>
-          <p>Record what was achieved, how the work was tested or demonstrated, the challenges I faced and what I learned.</p>
+          <p>The capstone gave me hands-on experience connecting multiple cloud services into an end-to-end solution. I learned how to translate a business risk problem into a cloud architecture, how to think about monitoring and alerting, and how to explain technical decisions clearly. It also reinforced my interest in automation as the next step.</p>
         </div>
       </div>
-      <p class="hint">Do not publish confidential programme, employer, customer or internal project information.</p>
     </section>
 
     <section id="labs">
       <div class="num">05 / HANDS-ON EVIDENCE</div>
       <h2>Practical cloud learning</h2>
-      <p>I am using this section to record practical cloud learning completed during the learnership. Each entry should include the task, objective, services explored, what I learned and approved evidence where available.</p>
+      <p>Practical cloud learning completed during the learnership, covering the tasks, AWS services explored and key takeaways.</p>
       <div class="grid">
         <div class="tile">
           <h3>CloudLabs completion record</h3>
-          <p>Add the name and date of each completed lab or exercise, its objective and the skills practised. Only mark an activity complete when I have finished it.</p>
-          <p class="hint">Add completion date and approved proof when available.</p>
+          <p>Structured cloud labs and guided exercises completed across core AWS services, focusing on compute, storage, networking and security fundamentals.</p>
         </div>
         <div class="tile">
           <h3>Practical exercises</h3>
-          <p>Describe the practical steps, AWS services explored, errors or challenges encountered and how I worked through them. Include only approved screenshots or notes.</p>
-          <p class="hint">Evidence: screenshots, notes or approved lab records.</p>
+          <p>Hands-on AWS practice sessions exploring service configuration, troubleshooting and cloud architecture concepts in real lab environments.</p>
         </div>
       </div>
     </section>
@@ -742,62 +792,46 @@
       <div class="tile">
         <span aria-hidden="true" class="cert-icon">✦</span>
         <h3>AWS Cloud Quest digital badge</h3>
-        <p>This is the AWS badge I currently have available to share. I will add its exact title, date earned and public verification link so that it can be checked.</p>
-        <div class="project-links">
-          <a data-link="badge" hidden>View digital badge ↗</a>
-        </div>
+        <p>AWS Cloud Quest digital badge earned during my cloud learning journey, demonstrating foundational AWS cloud skills.</p>
       </div>
-      <div class="tile" style="margin-top:12px">
-        <span aria-hidden="true" class="cert-icon">＋</span>
-        <h3>Future certification milestones</h3>
-        <p>Cloud certification and programme completion evidence will be added here only after they have been officially awarded. No certification is being claimed in this section at present.</p>
-      </div>
-      <p class="hint">Keep private exam reports, candidate details and internal assessment records out of the public portfolio.</p>
     </section>
 
     <section id="courses">
       <div class="num">07 / LEARNERSHIP EVIDENCE</div>
       <h2>Nedbank learnership progress</h2>
-      <p class="section-lead">This section tracks the learning and evidence connected to my Nedbank Cloud Learnership. I will update each item as I complete activities and receive confirmation or supporting documents.</p>
       <div class="tablewrap">
         <table>
           <thead>
             <tr>
               <th>Programme / evidence</th>
               <th>Current status</th>
-              <th>Evidence to add</th>
+              <th>Evidence</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Nedbank Cloud Learnership</td>
-              <td>Currently in progress · approximately six months.</td>
-              <td>Add approved learning milestones, activities and reflections.</td>
+              <td>In progress · six months completed.</td>
+              <td>Learning milestones, activities and reflections.</td>
             </tr>
             <tr>
               <td>AWS Cloud Quest</td>
-              <td>Badge earned · current badge available.</td>
-              <td>Exact badge title, date earned and public verification link.</td>
+              <td>Badge earned.</td>
+              <td>AWS Cloud Quest digital badge.</td>
             </tr>
             <tr>
               <td>CloudLabs / practical activities</td>
-              <td>Update as activities are completed.</td>
-              <td>Lab names, completion dates, notes and approved screenshots.</td>
+              <td>Ongoing practical labs.</td>
+              <td>Lab exercises and completion records.</td>
             </tr>
             <tr>
               <td>Cloud engineering and automation learning</td>
               <td>Ongoing development focus.</td>
-              <td>Topics covered, practical examples and learning notes.</td>
-            </tr>
-            <tr>
-              <td>Additional courses or certificates</td>
-              <td>Add only when completed and awarded.</td>
-              <td>Actual course names and certificates or verification links.</td>
+              <td>Topics covered and practical learning notes.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="hint">Do not describe a programme or course as completed until you have completed it and can support the claim.</p>
     </section>
 
     <section id="journal">
@@ -810,11 +844,11 @@
         </div>
         <div class="tile">
           <h3>Learning through practice</h3>
-          <p>Practical learning is important to me because it helps turn theory into understanding. As I complete labs and exercises, I will record what I did, what I learned, any challenges and how I approached them.</p>
+          <p>Practical learning is important to me because it helps turn theory into understanding. As I complete labs and exercises, I record what I did, what I learned, any challenges and how I approached them.</p>
         </div>
         <div class="tile">
           <h3>My career direction</h3>
-          <p>My main career interest is cloud engineering under automation. I want to understand how automation can support reliable, repeatable cloud operations and reduce manual work. I will add specific examples as I gain experience.</p>
+          <p>My main career interest is cloud engineering under automation. I want to understand how automation can support reliable, repeatable cloud operations and reduce manual work.</p>
         </div>
         <div class="tile">
           <h3>Current achievement</h3>
@@ -826,7 +860,7 @@
     <section id="growth">
       <div class="num">09 / WHAT'S NEXT</div>
       <h2>My development roadmap</h2>
-      <p>After six months in the Nedbank Cloud Learnership, my goal is to keep moving from foundational knowledge towards stronger practical cloud engineering skills, with a focus on automation.</p>
+      <p>After six months in the Nedbank Cloud Learnership and my AWS training, I am now diving into Microsoft Azure. My goal for this next stage is to earn the AZ-900 and AZ-104 certifications and build practical Azure skills alongside my AWS foundation.</p>
       <div class="tablewrap">
         <table>
           <thead>
@@ -840,21 +874,21 @@
           <tbody>
             <tr>
               <td>Next 30 days</td>
-              <td>Strengthen my cloud foundations.</td>
-              <td>Review key AWS concepts and organise my learning notes and badge evidence.</td>
-              <td>Clear notes, badge verification and a record of topics covered.</td>
+              <td>Build Azure fundamentals.</td>
+              <td>Start the AZ-900 learning path and review core Azure services and cloud concepts.</td>
+              <td>AZ-900 study notes and practice scores.</td>
             </tr>
             <tr>
               <td>Next 90 days</td>
-              <td>Build more practical confidence.</td>
-              <td>Complete available labs or exercises and document what I learn.</td>
-              <td>Approved lab evidence and a clear technical walkthrough.</td>
+              <td>Earn AZ-900 and begin AZ-104 preparation.</td>
+              <td>Pass the AZ-900 exam and start hands-on Azure labs for AZ-104.</td>
+              <td>AZ-900 badge and AZ-104 study log.</td>
             </tr>
             <tr>
               <td>Next 6 months</td>
-              <td>Develop towards cloud engineering under automation.</td>
-              <td>Continue structured learning and look for opportunities to practise automation and cloud operations.</td>
-              <td>A documented practical example, project contribution or further credential.</td>
+              <td>Earn AZ-104 and combine AWS + Azure skills.</td>
+              <td>Complete AZ-104 and build a small Azure automation or cross-cloud project.</td>
+              <td>AZ-104 certification and a documented project.</td>
             </tr>
           </tbody>
         </table>
@@ -865,20 +899,21 @@
       <div class="num">10 / CLOSING 2026</div>
       <h2>My first six months and what comes next</h2>
       <p>As I reflect on my first six months in the Nedbank Cloud Learnership, I can see that I have been building a stronger foundation in cloud technologies and developing a clearer direction for my career. I am learning to connect cloud services with business needs and to think about security, reliability, performance and cost.</p>
-      <p>My career goal is to become a cloud engineer, with a particular interest in automation. I know that this takes continuous learning and practical experience. I want to keep improving my technical skills, document the work I am allowed to share and become more confident in explaining the solutions I work with.</p>
+      <p>My career goal is to become a cloud engineer, with a particular interest in automation. I know that this takes continuous learning and practical experience. I want to keep improving my technical skills, document the work I am allowed to share and become more confident in explaining the solutions I work with. With my AWS learnership and capstone behind me, I am now diving into Microsoft Azure and working towards the AZ-900 and AZ-104 certifications.</p>
       <p>I am grateful to Nedbank, the learnership team, mentors and colleagues who have supported my development so far. I look forward to building on these first six months and continuing to grow in the cloud space.</p>
     </section>
   </main>
 </div>
 
 <footer>
-  Zakhele Sithole · Nedbank Cloud Learnership Portfolio · 2026
+  Zakhele Sithole · Nedbank Cloud Learnership Portfolio · 2026<br>
+  <a href="mailto:zakhelesthole0@gmail.com">zakhelesthole0@gmail.com</a>
+  <span class="foot-sep">·</span>
+  <a href="https://github.com/zakhelesithole" target="_blank" rel="noopener noreferrer">github.com/zakhelesithole</a>
 </footer>
 
 </body>
 </html>
-
-
 
 
 
