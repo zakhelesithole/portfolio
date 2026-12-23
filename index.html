@@ -1,575 +1,882 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Zakhele Sithole | Sparkle Tech CV</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zakhele Sithole | Nedbank Cloud Learnership Portfolio 2026</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --ink: #17223d;
+      --muted: #52617b;
+      --green: #6540be;
+      --lime: #f9ce69;
+      --paper: #f5f6fc;
+      --line: #dce2f0;
+      --navy: #121b36;
+      --violet: #7754da;
+      --teal: #007c83;
+      --orange: #c46a22;
     }
-
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Segoe UI', 'Poppins', 'Arial', sans-serif;
-      background: #0a0f2a;
-      color: #f0f3ff;
-      transition: background 0.3s, color 0.3s;
-      position: relative;
-      overflow-x: hidden;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      background: radial-gradient(ellipse at top left, #eee8ff 0, transparent 36%), #f5f6fc;
+      color: var(--ink);
     }
-
-    /* ---------- DYNAMIC NETWORK / AI / DATA / OS / CODE DRAWING BACKGROUND ---------- */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      background: radial-gradient(circle at 20% 30%, #0b1120, #010004);
-      background-attachment: fixed;
-    }
-
-    /* animated nodes, circuits, network lines, ai icons, data streams */
-    .tech-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.9;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* glitter & sparkle overlay (blue glitter particles) */
-    .glitter-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: -1;
-      background: repeating-radial-gradient(circle at 30% 40%, rgba(0, 255, 255, 0.08) 0px, rgba(0, 150, 255, 0.05) 2px, transparent 4px);
-      animation: shimmer 6s infinite linear;
-    }
-
-    @keyframes shimmer {
-      0% { background-position: 0% 0%; opacity: 0.6; }
-      100% { background-position: 200% 200%; opacity: 1; }
-    }
-
-    /* floating glitter sparkles (manual small dots) */
-    .sparkle {
-      position: fixed;
-      background: radial-gradient(circle, #00ffff, #0088ff);
-      border-radius: 50%;
-      filter: blur(1px);
-      box-shadow: 0 0 12px #00ccff;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 5;
-      animation: floatGlitter 3s ease-in-out infinite;
-    }
-
-    @keyframes floatGlitter {
-      0% { opacity: 0; transform: scale(0.2) translateY(0px); }
-      50% { opacity: 0.9; transform: scale(1) translateY(-15px); }
-      100% { opacity: 0; transform: scale(0.5) translateY(-30px); }
-    }
-
-    /* header & card style */
+    a { color: var(--green); overflow-wrap: anywhere; }
     header {
-      background: rgba(30, 12, 55, 0.75);
-      backdrop-filter: blur(12px);
-      color: white;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      border-bottom: 3px solid #00e0ff;
-      box-shadow: 0 10px 25px rgba(0, 150, 255, 0.2);
-    }
-
-    header img {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      margin-bottom: 1rem;
-      border: 3px solid #0ff;
-      box-shadow: 0 0 20px cyan;
-      transition: transform 0.3s;
-    }
-
-    header img:hover {
-      transform: scale(1.02);
-    }
-
-    nav {
-      display: flex;
-      justify-content: center;
-      background: rgba(20, 0, 45, 0.85);
-      backdrop-filter: blur(8px);
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: #e0eaff;
-      padding: 1rem 1.4rem;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 1rem;
-      transition: 0.2s;
-      letter-spacing: 1px;
-    }
-
-    nav a:hover {
-      background: #3c0b6e;
-      color: #ffffff;
-      text-shadow: 0 0 5px cyan;
-    }
-
-    .container {
-      padding: 2rem 1.5rem;
-      max-width: 1000px;
-      margin: auto;
-      background: rgba(5, 5, 20, 0.55);
-      backdrop-filter: blur(4px);
-      border-radius: 32px;
-      margin-top: 30px;
-      margin-bottom: 50px;
-      box-shadow: 0 15px 35px rgba(0, 200, 255, 0.2);
-      border: 1px solid rgba(0, 255, 255, 0.3);
-    }
-
-    h2 {
-      color: #3efff0;
-      border-left: 6px solid #0af;
-      padding-left: 15px;
-      margin: 1.5rem 0 1rem 0;
-      font-size: 1.9rem;
-      text-shadow: 0 0 5px #0af;
-      letter-spacing: 1px;
-    }
-
-    .section {
-      margin-bottom: 2rem;
-      transition: all 0.2s;
-    }
-
-    .section p, .section ul {
-      line-height: 1.6;
-      font-size: 1.05rem;
-    }
-
-    ul {
-      list-style-type: none;
-      padding-left: 0;
-    }
-
-    ul li {
-      margin-bottom: 0.8rem;
-      padding-left: 1.7rem;
+      background: radial-gradient(ellipse at 83% 30%, #54398c 0, transparent 42%), linear-gradient(125deg, #121b36, #222451 62%, #352a66);
+      padding: 26px max(calc((100vw - 1180px)/2), 5vw) 40px;
       position: relative;
-    }
-
-    ul li::before {
-      content: "✨";
-      position: absolute;
-      left: 0;
-      color: cyan;
-      font-size: 1.1rem;
-      filter: drop-shadow(0 0 3px blue);
-    }
-
-    .skills-grid p {
-      background: rgba(0, 30, 60, 0.6);
-      padding: 0.6rem;
-      border-radius: 20px;
-      margin: 0.5rem 0;
-      border-left: 3px solid cyan;
-    }
-
-    .toggle-btn {
-      position: fixed;
-      top: 1rem;
-      right: 1rem;
-      padding: 0.7rem 1.3rem;
-      background: #0b0b2f;
-      color: cyan;
-      border: 2px solid cyan;
-      border-radius: 40px;
-      cursor: pointer;
-      font-weight: bold;
-      z-index: 1000;
-      backdrop-filter: blur(10px);
-      transition: 0.2s;
-      font-size: 0.9rem;
-    }
-
-    .toggle-btn:hover {
-      background: cyan;
-      color: black;
-      box-shadow: 0 0 15px cyan;
-    }
-
-    /* black mode (dark mode but more intense) */
-    .black-mode {
-      background: #000000 !important;
-    }
-
-    .black-mode .container {
-      background: rgba(0, 0, 0, 0.85);
-      border-color: #0af;
-    }
-
-    .black-mode header {
-      background: rgba(0, 0, 0, 0.9);
-    }
-
-    .black-mode nav {
-      background: #030014;
-    }
-
-    .black-mode h2 {
-      color: #88ffff;
-    }
-
-    /* responsive */
-    @media (max-width: 680px) {
-      .container {
-        padding: 1.2rem;
-      }
-      h2 {
-        font-size: 1.5rem;
-      }
-      nav a {
-        padding: 0.7rem;
-        font-size: 0.85rem;
-      }
-    }
-
-    /* extra glow for links */
-    a {
-      color: #b5f0ff;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-    a:hover {
-      text-shadow: 0 0 8px cyan;
+      overflow: hidden;
       color: white;
     }
-
+    header:after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border: 1px solid #ffffff17;
+      border-radius: 50%;
+      right: -160px;
+      top: -125px;
+      pointer-events: none;
+    }
+    .top {
+      border-bottom: 1px solid #ffffff25;
+      padding-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: .17em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .top .eyebrow { color: #ddd7fc; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(240px, .7fr);
+      gap: 52px;
+      margin: 40px 0 24px;
+      align-items: center;
+    }
+    .hero .eyebrow { color: #d5c5ff; }
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 1.04;
+      margin: 14px 0;
+      letter-spacing: -.055em;
+    }
+    .hero .role {
+      color: #f9ce69;
+      font-size: clamp(19px, 2.5vw, 28px);
+      font-weight: 720;
+      margin: 10px 0;
+    }
+    .hero .intro {
+      font-size: 17px;
+      color: #eceafa;
+      max-width: 650px;
+    }
+    .photo-panel {
+      position: relative;
+      justify-self: center;
+      width: 100%;
+      max-width: 340px;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1/1.07;
+      border: 0;
+      border-radius: 30px;
+      background: linear-gradient(150deg, #8b6adc, #b7a4ef);
+      padding: 0;
+      box-shadow: 12px 12px 0 #f9ce69, 0 24px 58px #05081c60;
+      position: relative;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 48px;
+      font-weight: 800;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 35%;
+      border-radius: 30px;
+      display: block;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 24px 0 18px;
+    }
+    .hero-cta a {
+      font-weight: 750;
+      text-decoration: none;
+      border-radius: 10px;
+      background: #f9ce69;
+      color: #202038;
+      padding: 12px 18px;
+    }
+    .hero-cta a.secondary {
+      background: #ffffff15;
+      border: 1px solid #ffffff40;
+      color: #fff;
+    }
+    .links {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      align-items: center;
+    }
+    .links .profile-link {
+      border: 1px solid #ffffff3a;
+      border-radius: 8px;
+      color: #fff;
+      padding: 6px 11px;
+      text-decoration: none;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .tag {
+      border: 0;
+      background: #ece6ff;
+      color: #4e3297;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: .01em;
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+    .hero .tag, header > .tags .tag {
+      color: #eae2ff;
+      background: #ffffff17;
+      border: 1px solid #ffffff20;
+    }
+    .hero .tag:nth-child(2) { color: #aef6ed; }
+    .hero .tag:nth-child(3) { color: #ffe0a1; }
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #ffffff25;
+      border: 1px solid #ffffff25;
+      border-radius: 15px;
+      overflow: hidden;
+      margin-top: 25px;
+    }
+    .summary-strip div {
+      background: #242544;
+      padding: 16px 20px;
+    }
+    .summary-strip strong {
+      display: block;
+      color: #fff;
+      font-size: 22px;
+      letter-spacing: -.025em;
+    }
+    .summary-strip span {
+      color: #d8d6e8;
+      font-size: 12px;
+    }
+    .layout {
+      max-width: 1250px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 218px minmax(0, 1fr);
+      gap: 25px;
+      padding: 30px 24px 50px;
+    }
+    nav {
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      background: #fff;
+      border: 1px solid #e1e4f0;
+      border-radius: 18px;
+      padding: 17px;
+      box-shadow: 0 8px 24px #20254f08;
+    }
+    nav .eyebrow {
+      color: #7355c2;
+      margin: 5px 8px 10px;
+    }
+    nav a {
+      display: block;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 10px;
+      color: #3d4760;
+      border-radius: 6px;
+    }
+    nav a:hover, nav a.active {
+      background: #eee7fd;
+      color: #5732af;
+    }
+    main { min-width: 0; }
+    section {
+      --accent: #7554d0;
+      background: white;
+      border: 1px solid #e2e5f1;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 0 0 22px;
+      box-shadow: 0 7px 24px #282b5908;
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 20px;
+    }
+    section:before {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+    #about { --accent: #8764d9; }
+    #journey { --accent: #0c9e98; }
+    #skills { --accent: #507edb; }
+    #capstone { --accent: #edab47; }
+    #labs { --accent: #159f9e; }
+    #certs { --accent: #a36add; }
+    #courses { --accent: #4976c9; }
+    #journal { --accent: #d982aa; }
+    #growth { --accent: #0d9c88; }
+    #close { --accent: #e39e43; }
+    .num {
+      color: #6540be;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: .16em;
+    }
+    h2 {
+      font-size: clamp(25px, 3vw, 34px);
+      letter-spacing: -.03em;
+      line-height: 1.12;
+      margin: 8px 0 18px;
+    }
+    h3 {
+      font-size: 17px;
+      color: #202e4d;
+      margin: 0 0 8px;
+    }
+    p { margin: 8px 0 14px; }
+    .hint {
+      color: #52617b;
+      font-size: 14px;
+    }
+    .section-lead {
+      color: #52617b;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .tile {
+      background: #f8f9fe;
+      border: 1px solid #e3e7f3;
+      border-radius: 15px;
+      padding: 20px;
+    }
+    .tile:nth-child(4n+2) {
+      background: #edfaf8;
+      border-color: #d5eeea;
+    }
+    .tile:nth-child(4n+3) {
+      background: #fff5e5;
+      border-color: #f5e5c5;
+    }
+    .tile:nth-child(4n+4) {
+      background: #f5efff;
+      border-color: #e7dbfa;
+    }
+    .tile p { font-size: 14px; }
+    .tile p:last-child { margin-bottom: 0; }
+    .callout {
+      background: #fff2d9;
+      border-left: 4px solid #dc9839;
+      color: #563e20;
+      padding: 14px 17px;
+      margin: 14px 0;
+      border-radius: 8px;
+    }
+    .tablewrap {
+      border: 1px solid #e2e7f2;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 550px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #e8eaf3;
+      vertical-align: top;
+    }
+    th {
+      background: #eeedf9;
+      color: #45317e;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    td:first-child { font-weight: 650; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #f9faff; }
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+    .timeline .tile {
+      position: relative;
+      padding-left: 68px;
+    }
+    .timeline .tile:before {
+      content: attr(data-step);
+      position: absolute;
+      left: 17px;
+      top: 19px;
+      background: #126b78;
+      color: white;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .skill-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+    .skill-pills div {
+      border-radius: 13px;
+      padding: 14px;
+      font-weight: 700;
+      background: #eae7ff;
+      color: #49368a;
+      font-size: 13px;
+    }
+    .skill-pills div:nth-child(2n) {
+      background: #dff5f2;
+      color: #176a69;
+    }
+    .skill-pills div:nth-child(3n) {
+      background: #fff0d7;
+      color: #80511e;
+    }
+    .cert-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #fee4b5;
+      color: #855014;
+      font-size: 23px;
+      margin: 0 0 10px;
+    }
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .project-links a {
+      padding: 8px 12px;
+      border: 1px solid #cfc4f1;
+      border-radius: 9px;
+      font-weight: 700;
+      text-decoration: none;
+      background: #f6f1ff;
+      font-size: 13px;
+    }
     footer {
       text-align: center;
-      padding: 20px;
-      font-size: 0.8rem;
-      color: #aac8ff;
+      color: #586684;
+      padding: 0 15px 30px;
+      font-size: 12px;
+    }
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 15px 13px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+        display: flex;
+        white-space: nowrap;
+        overflow-x: auto;
+        padding: 9px;
+        gap: 5px;
+        box-shadow: 0 4px 12px #17223d14;
+      }
+      nav .eyebrow { display: none; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr) 220px;
+        gap: 22px;
+      }
+      header { padding: 20px 25px 32px; }
+      section { scroll-margin-top: 70px; }
+      .skill-pills { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .hero {
+        grid-template-columns: 1fr;
+        margin: 25px 0;
+        gap: 25px;
+      }
+      .photo-panel {
+        grid-row: auto;
+        justify-items: center;
+        max-width: 230px;
+        justify-self: start;
+      }
+      .hero h1 { font-size: 46px; }
+      .summary-strip div { padding: 11px 9px; }
+      .summary-strip strong { font-size: 17px; }
+      .summary-strip span { font-size: 11px; }
+      .grid { grid-template-columns: 1fr; }
+      section { padding: 21px; }
+      .skill-pills { grid-template-columns: 1fr 1fr; }
+      .top { gap: 12px; }
+    }
+    @media print {
+      body { background: white; }
+      header {
+        background: white !important;
+        color: #17223d;
+        padding: 10px 0;
+      }
+      .hero { grid-template-columns: 1fr 130px; gap: 16px; }
+      .hero h1 { font-size: 38px; }
+      .hero .role, .hero .intro, .hero .eyebrow, .top .eyebrow, .links .profile-link {
+        color: #17223d !important;
+      }
+      .avatar { width: 120px; box-shadow: none; }
+      .hero-cta, .summary-strip { display: none !important; }
+      section {
+        box-shadow: none;
+        break-inside: auto;
+        padding: 18px;
+      }
+      .tile { break-inside: avoid; }
+      .tablewrap { overflow: visible; }
+      table { min-width: 0; }
+      nav { display: none !important; }
+      .layout { display: block; }
+      .hero .tag, header > .tags .tag {
+        color: #17223d;
+        border: 1px solid #888;
+      }
     }
   </style>
 </head>
 <body>
 
-<button class="toggle-btn" onclick="toggleBlackMode()"><i class="fas fa-moon"></i> Black Mode</button>
-
 <header>
-  <img src="zak.png" alt="Zakhele Sithole" onerror="this.src='https://via.placeholder.com/130x130?text=ZS'">
-  <h1>Zakhele Sithole</h1>
-  <p>🎓 BSc Information Technology Graduate |  AI,  Operating Systems & 💻Software Development Enthusiast</p>
-  <p>📞 063 606 7554 / 075 296 5327 | ✉️ <a href="mailto:zakhelesthole0@gmail.com" style="color:#9eeeff;">zakhelesthole0@gmail.com</a> | 🐙 <a href="https://github.com/zakhelesithole" target="_blank" style="color:#9eeeff;">GitHub</a></p>
-</header>
-
-<nav>
-  <a href="#summary"><i class="fas fa-user-astronaut"></i> Summary</a>
-  <a href="#education"><i class="fas fa-graduation-cap"></i> Education</a>
-  <a href="#projects"><i class="fas fa-microchip"></i> Projects</a>
-  <a href="#skills"><i class="fas fa-cogs"></i> Skills</a>
-</nav>
-
-<div class="container">
-  <div id="summary" class="section">
-    <h2><i class="fas fa-chalkboard-user"></i> Professional Summary</h2>
-    <p>BSc Information Technology graduate from North-West University. Strong foundation in Artificial
-Intelligence, Computer Networks, Data Analytics, Data Systems ,Information Systems and design Data
-Structures and Algorithms, Discrete Mathematics, Software Development, and real world problem solving.
-Passionate about building scalable AI driven and data driven systems. Ready to contribute to dynamic
-teams in software engineering, data analysis, or AI development.</p>
-  </div>
-
-  <div id="education" class="section">
-    <h2><i class="fas fa-university"></i> Education</h2>
-    <p><strong> North-West University</strong> — BSc Information Technology</p>
-  </div>
-
-  <div id="projects" class="section">
-    <h2><i class="fas fa-laptop-code"></i> Projects</h2>
-    <ul>
-      <li><strong> AI Chatbot for Student Support</strong> – Built a chatbot to assist students with frequently asked questions.</li>
-      <li><strong> Student Book Shop System</strong> – Developed a full-stack platform for book sales with real-time inventory.</li>
-      <li><strong> Independent Artists Financial Solutions</strong> – Desktop app for artists to manage finances and generate reports.</li>
-      <li><strong> Campus Market Platform</strong> – Online marketplace for students to buy, sell, or trade items and services.</li>
-      <li><strong> Enterprise Network Design and Simulation</strong> – Designed and simulated a secure multi-department LAN using Cisco Packet Tracer.</li>
-      <li><strong>ClearVue Ltd – NoSQL Business Intelligence System</strong> – Built an ETL pipeline and Power BI dashboards for centralized sales analytics.</li>
-    </ul>
-  </div>
-
-  <div id="skills" class="section">
-    <h2><i class="fas fa-code-branch"></i> Skills & Technologies</h2>
-    <div class="skills-grid">
-      <p><strong>Languages:</strong> C#, C++, Java, JavaScript, Python, HTML, CSS, TypeScript</p>
-      <p><strong> Tools & Tech:</strong> GitHub, MongoDB, Oracle SQL, Visual Studio, Excel, JS React, Node.js, VS Code, Cisco Packet Tracer, Docker, Power BI, Python (Pandas, PyMongo)</p>
-      <p><strong>Soft Skills:</strong> Critical Thinking, Team Collaboration, Technical Documentation, Time Management</p>
-      <p><strong>Design:</strong> Canva</p>
+  <div class="top">
+    <div class="brand">
+      <div>
+        <div class="eyebrow">Cloud Portfolio</div>
+        <small style="color:#e3def6">Nedbank Cloud Learnership · 2026</small>
+      </div>
     </div>
   </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">My professional portfolio · Six months at Nedbank</div>
+      <h1>Zakhele Sithole</h1>
+      <p class="role">Nedbank Cloud Learner | Aspiring Cloud Engineer in Automation</p>
+      <p class="intro">
+        I am currently six months into my Cloud Learnership at Nedbank, where I am developing my understanding of cloud technologies and how they support business needs. My career direction is cloud engineering, with a particular interest in automation. This portfolio captures my learning, skills in development, achievements and practical experience that I can share.
+      </p>
+      <div class="hero-cta">
+        <a href="#capstone">Explore my work ↗</a>
+        <a class="secondary" href="#growth">What’s next</a>
+      </div>
+      <div class="links">
+        <div class="link-item">
+          <a class="profile-link" data-link="github" hidden>GitHub ↗</a>
+        </div>
+        <div class="link-item">
+          <a class="profile-link" data-link="linkedin" hidden>LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">AWS Cloud</span>
+        <span class="tag">Cloud engineering</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="photo-panel">
+      <div class="avatar" aria-label="Zakhele Sithole initials">
+        <span>ZS</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-strip">
+    <div>
+      <strong>6 months</strong>
+      <span>Learning journey</span>
+    </div>
+    <div>
+      <strong>Cloud engineering</strong>
+      <span>Career direction</span>
+    </div>
+    <div>
+      <strong>AWS Cloud Quest</strong>
+      <span>Current badge</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav aria-label="Portfolio sections">
+    <div class="eyebrow">Explore portfolio</div>
+    <a href="#about">01 · About my learnership</a>
+    <a href="#journey">02 · Six-month journey</a>
+    <a href="#skills">03 · Cloud skills</a>
+    <a href="#capstone">04 · Project work</a>
+    <a href="#labs">05 · Practical learning</a>
+    <a href="#certs">06 · AWS badge</a>
+    <a href="#courses">07 · Learnership progress</a>
+    <a href="#journal">08 · Reflections</a>
+    <a href="#growth">09 · Next steps</a>
+    <a href="#close">10 · Closing reflection</a>
+  </nav>
+
+  <main>
+    <section id="about">
+      <div class="num">01 / MY ROLE</div>
+      <h2>About me</h2>
+      <p>
+        I am currently taking part in the Cloud Learnership at Nedbank. Over the past six months, I have been building my cloud knowledge and developing a clearer understanding of how cloud technologies can be used in a business environment. My career goal is to grow into a cloud engineering role, particularly in automation.
+      </p>
+      <div class="grid">
+        <div class="tile">
+          <h3>My starting point</h3>
+          <p>I started the learnership with an interest in cloud technology and a goal of understanding how cloud platforms are designed, managed and used to support business services.</p>
+        </div>
+        <div class="tile">
+          <h3>My current focus</h3>
+          <p>My focus is on strengthening my understanding of AWS, cloud architecture, networking, security, resilience and automation. I want to keep connecting the concepts I learn with practical tasks and real business requirements, while respecting Nedbank confidentiality.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="num">02 / SIX-MONTH JOURNEY</div>
+      <h2>My learning journey</h2>
+      <p class="hint">A six-month snapshot of my development through the Nedbank Cloud Learnership. I will continue adding specific milestones and evidence as they are available.</p>
+      <div class="timeline">
+        <div class="tile" data-step="01">
+          <h3>Building my cloud foundation</h3>
+          <p>During the first stage of my learnership, I focused on building a foundation in cloud concepts and understanding the purpose of key AWS services across compute, storage, networking, identity and security.</p>
+        </div>
+        <div class="tile" data-step="02">
+          <h3>Learning through practice</h3>
+          <p>I have been developing my knowledge through structured learning, guided activities and cloud-focused practice. I am working to understand not only what a service does, but when and why it is used.</p>
+        </div>
+        <div class="tile" data-step="03">
+          <h3>Cloud learning achievement</h3>
+          <p>My current achievement is an AWS Cloud Quest digital badge. It represents one part of my learning journey. I will add the exact badge title and verification link, along with further approved evidence as I earn it.</p>
+        </div>
+        <div class="tile" data-step="04">
+          <h3>My next milestone</h3>
+          <p>My next milestone is to strengthen my hands-on cloud skills, learn more about automation and build the confidence to explain cloud solutions and technical decisions clearly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="num">03 / TECHNICAL CAPABILITY</div>
+      <h2>Skills I am developing</h2>
+      <p class="section-lead">These are the cloud and professional skills I am developing during my Nedbank Cloud Learnership. I will add specific examples and approved evidence as I gain more practical experience.</p>
+      <div class="skill-pills">
+        <div>Cloud fundamentals</div>
+        <div>AWS services</div>
+        <div>Cloud architecture</div>
+        <div>Networking</div>
+        <div>Identity &amp; security</div>
+        <div>Resilience</div>
+        <div>Automation</div>
+        <div>Data &amp; analytics</div>
+        <div>Technical communication</div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Skill area</th>
+              <th>Current learning focus</th>
+              <th>Evidence / next step</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AWS cloud fundamentals</td>
+              <td>Building an understanding of core cloud concepts and AWS service categories.</td>
+              <td>AWS Cloud Quest badge and learning notes.</td>
+            </tr>
+            <tr>
+              <td>Cloud architecture</td>
+              <td>Learning how cloud services fit together to meet security, reliability, performance and cost requirements.</td>
+              <td>Add a practice architecture or approved project example.</td>
+            </tr>
+            <tr>
+              <td>Networking &amp; security</td>
+              <td>Developing knowledge of cloud networking, VPCs, subnets, routing, IAM and access control.</td>
+              <td>Add relevant lab or learning evidence.</td>
+            </tr>
+            <tr>
+              <td>Automation</td>
+              <td>Exploring how automation can make cloud operations more consistent and efficient.</td>
+              <td>Add a practical example when completed and approved.</td>
+            </tr>
+            <tr>
+              <td>Cloud data concepts</td>
+              <td>Building an understanding of cloud-based data services and how they support business needs.</td>
+              <td>Add a course, lab or project example when available.</td>
+            </tr>
+            <tr>
+              <td>Professional skills</td>
+              <td>Problem-solving, continuous learning, documentation, teamwork and communication.</td>
+              <td>Examples from learnership activities, feedback and project work.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="capstone">
+      <div class="num">04 / PROJECT WORK</div>
+      <h2>Cloud project work &amp; documentation</h2>
+      <div class="callout">
+        <b>Current status:</b> Capstone evidence and links have not yet been added. This section is ready for the approved project material when it becomes available.
+      </div>
+      <div class="grid">
+        <div class="tile">
+          <h3>Project overview</h3>
+          <p>Explain the problem or learning objective, the purpose of the solution and the requirements it was designed to address. Use only information approved for a portfolio.</p>
+        </div>
+        <div class="tile">
+          <h3>My contribution</h3>
+          <p>Describe my own role accurately, including the tasks I completed, the areas I supported and whether the work was guided or completed independently.</p>
+        </div>
+        <div class="tile">
+          <h3>Architecture &amp; technologies</h3>
+          <p>Add a simplified, approved architecture diagram and explain the purpose of each service. Do not include internal system names, sensitive configurations or customer information.</p>
+        </div>
+        <div class="tile">
+          <h3>Outcome &amp; learning</h3>
+          <p>Record what was achieved, how the work was tested or demonstrated, the challenges I faced and what I learned.</p>
+        </div>
+      </div>
+      <p class="hint">Do not publish confidential programme, employer, customer or internal project information.</p>
+    </section>
+
+    <section id="labs">
+      <div class="num">05 / HANDS-ON EVIDENCE</div>
+      <h2>Practical cloud learning</h2>
+      <p>I am using this section to record practical cloud learning completed during the learnership. Each entry should include the task, objective, services explored, what I learned and approved evidence where available.</p>
+      <div class="grid">
+        <div class="tile">
+          <h3>CloudLabs completion record</h3>
+          <p>Add the name and date of each completed lab or exercise, its objective and the skills practised. Only mark an activity complete when I have finished it.</p>
+          <p class="hint">Add completion date and approved proof when available.</p>
+        </div>
+        <div class="tile">
+          <h3>Practical exercises</h3>
+          <p>Describe the practical steps, AWS services explored, errors or challenges encountered and how I worked through them. Include only approved screenshots or notes.</p>
+          <p class="hint">Evidence: screenshots, notes or approved lab records.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs">
+      <div class="num">06 / CREDENTIALS</div>
+      <h2>Certifications &amp; achievements</h2>
+      <div class="tile">
+        <span aria-hidden="true" class="cert-icon">✦</span>
+        <h3>AWS Cloud Quest digital badge</h3>
+        <p>This is the AWS badge I currently have available to share. I will add its exact title, date earned and public verification link so that it can be checked.</p>
+        <div class="project-links">
+          <a data-link="badge" hidden>View digital badge ↗</a>
+        </div>
+      </div>
+      <div class="tile" style="margin-top:12px">
+        <span aria-hidden="true" class="cert-icon">＋</span>
+        <h3>Future certification milestones</h3>
+        <p>Cloud certification and programme completion evidence will be added here only after they have been officially awarded. No certification is being claimed in this section at present.</p>
+      </div>
+      <p class="hint">Keep private exam reports, candidate details and internal assessment records out of the public portfolio.</p>
+    </section>
+
+    <section id="courses">
+      <div class="num">07 / LEARNERSHIP EVIDENCE</div>
+      <h2>Nedbank learnership progress</h2>
+      <p class="section-lead">This section tracks the learning and evidence connected to my Nedbank Cloud Learnership. I will update each item as I complete activities and receive confirmation or supporting documents.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Programme / evidence</th>
+              <th>Current status</th>
+              <th>Evidence to add</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nedbank Cloud Learnership</td>
+              <td>Currently in progress · approximately six months.</td>
+              <td>Add approved learning milestones, activities and reflections.</td>
+            </tr>
+            <tr>
+              <td>AWS Cloud Quest</td>
+              <td>Badge earned · current badge available.</td>
+              <td>Exact badge title, date earned and public verification link.</td>
+            </tr>
+            <tr>
+              <td>CloudLabs / practical activities</td>
+              <td>Update as activities are completed.</td>
+              <td>Lab names, completion dates, notes and approved screenshots.</td>
+            </tr>
+            <tr>
+              <td>Cloud engineering and automation learning</td>
+              <td>Ongoing development focus.</td>
+              <td>Topics covered, practical examples and learning notes.</td>
+            </tr>
+            <tr>
+              <td>Additional courses or certificates</td>
+              <td>Add only when completed and awarded.</td>
+              <td>Actual course names and certificates or verification links.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">Do not describe a programme or course as completed until you have completed it and can support the claim.</p>
+    </section>
+
+    <section id="journal">
+      <div class="num">08 / REFLECTIONS</div>
+      <h2>Reflection journal</h2>
+      <div class="grid">
+        <div class="tile">
+          <h3>My first six months</h3>
+          <p>The Nedbank Cloud Learnership has given me a structured opportunity to develop my cloud knowledge. Over these first six months, I have been learning how cloud concepts and services relate to business requirements. I want to keep improving my ability to explain why a particular approach or service is suitable.</p>
+        </div>
+        <div class="tile">
+          <h3>Learning through practice</h3>
+          <p>Practical learning is important to me because it helps turn theory into understanding. As I complete labs and exercises, I will record what I did, what I learned, any challenges and how I approached them.</p>
+        </div>
+        <div class="tile">
+          <h3>My career direction</h3>
+          <p>My main career interest is cloud engineering under automation. I want to understand how automation can support reliable, repeatable cloud operations and reduce manual work. I will add specific examples as I gain experience.</p>
+        </div>
+        <div class="tile">
+          <h3>Current achievement</h3>
+          <p>The AWS Cloud Quest badge is my current formal cloud learning achievement. It is a starting point, and I plan to build on it through continued learning, practical exercises and relevant certifications.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="growth">
+      <div class="num">09 / WHAT'S NEXT</div>
+      <h2>My development roadmap</h2>
+      <p>After six months in the Nedbank Cloud Learnership, my goal is to keep moving from foundational knowledge towards stronger practical cloud engineering skills, with a focus on automation.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Horizon</th>
+              <th>Goal</th>
+              <th>Action</th>
+              <th>Evidence of progress</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Next 30 days</td>
+              <td>Strengthen my cloud foundations.</td>
+              <td>Review key AWS concepts and organise my learning notes and badge evidence.</td>
+              <td>Clear notes, badge verification and a record of topics covered.</td>
+            </tr>
+            <tr>
+              <td>Next 90 days</td>
+              <td>Build more practical confidence.</td>
+              <td>Complete available labs or exercises and document what I learn.</td>
+              <td>Approved lab evidence and a clear technical walkthrough.</td>
+            </tr>
+            <tr>
+              <td>Next 6 months</td>
+              <td>Develop towards cloud engineering under automation.</td>
+              <td>Continue structured learning and look for opportunities to practise automation and cloud operations.</td>
+              <td>A documented practical example, project contribution or further credential.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="close">
+      <div class="num">10 / CLOSING 2026</div>
+      <h2>My first six months and what comes next</h2>
+      <p>As I reflect on my first six months in the Nedbank Cloud Learnership, I can see that I have been building a stronger foundation in cloud technologies and developing a clearer direction for my career. I am learning to connect cloud services with business needs and to think about security, reliability, performance and cost.</p>
+      <p>My career goal is to become a cloud engineer, with a particular interest in automation. I know that this takes continuous learning and practical experience. I want to keep improving my technical skills, document the work I am allowed to share and become more confident in explaining the solutions I work with.</p>
+      <p>I am grateful to Nedbank, the learnership team, mentors and colleagues who have supported my development so far. I look forward to building on these first six months and continuing to grow in the cloud space.</p>
+    </section>
+  </main>
 </div>
+
 <footer>
-  <i class="fas fa-globe"></i> Network | AI | Data Analytics | OS — Sparkle Edition
+  Zakhele Sithole · Nedbank Cloud Learnership Portfolio · 2026
 </footer>
 
-<!-- Canvas for network, programming, AI, OS themed drawings -->
-<canvas id="techCanvas" class="tech-canvas"></canvas>
-<div class="glitter-overlay"></div>
-
-<script>
-  // ---------- DYNAMIC CANVAS: computer networks, AI nodes, data streams, OS gears, programming symbols ----------
-  const canvas = document.getElementById('techCanvas');
-  const ctx = canvas.getContext('2d');
-  let width = window.innerWidth;
-  let height = window.innerHeight;
-  let particles = [];
-  let connections = [];
-  let nodes = [];
-  let animationId;
-
-  function resizeCanvas() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width;
-    canvas.height = height;
-    initParticlesAndNodes();
-  }
-
-  // Create fancy elements: network nodes + programming/ai/data/os inspired floating symbols
-  function initParticlesAndNodes() {
-    particles = [];
-    nodes = [];
-    // dynamic nodes (for network lines)
-    const nodeCount = Math.min(40, Math.floor(width * height / 25000));
-    for (let i = 0; i < nodeCount; i++) {
-      nodes.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: 3 + Math.random() * 6,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        type: 'node'
-      });
-    }
-    // floating symbols: AI, code, data, network icons etc
-    const symbols = ['</>', '🧠', '📡', '⚙️', '📊', '🤖', '🖧', '☁️', '🔗', '🐍', 'C++', 'JS', 'OS', 'AI', 'DB', '📈', '🔄', '🌐'];
-    for (let i = 0; i < 70; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        symbol: symbols[Math.floor(Math.random() * symbols.length)],
-        size: 12 + Math.random() * 16,
-        alpha: 0.3 + Math.random() * 0.6,
-        speedX: (Math.random() - 0.5) * 0.2,
-        speedY: (Math.random() - 0.5) * 0.2 + 0.05,
-        glow: true
-      });
-    }
-  }
-
-  function drawNetworkAndTech() {
-    if (!ctx) return;
-    ctx.clearRect(0, 0, width, height);
-    
-    // draw glowing network connections between nodes (computer network style)
-    ctx.beginPath();
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const dx = nodes[i].x - nodes[j].x;
-        const dy = nodes[i].y - nodes[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 130) {
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(nodes[j].x, nodes[j].y);
-          const opacity = (1 - dist / 130) * 0.45;
-          ctx.strokeStyle = `rgba(0, 180, 255, ${opacity + 0.2})`;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          // data packets (tiny dots along lines)
-          if (Math.random() < 0.02) {
-            ctx.beginPath();
-            ctx.arc((nodes[i].x + nodes[j].x) / 2 + (Math.random() - 0.5) * 10, (nodes[i].y + nodes[j].y) / 2 + (Math.random() - 0.5) * 10, 2, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(0, 255, 255, 0.8)`;
-            ctx.fill();
-          }
-        }
-      }
-    }
-    
-    // draw nodes (servers, routers)
-    for (let node of nodes) {
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0, 200, 255, 0.85)`;
-      ctx.shadowBlur = 8;
-      ctx.shadowColor = '#0af';
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, node.radius * 0.6, 0, Math.PI * 2);
-      ctx.fillStyle = `white`;
-      ctx.fill();
-    }
-    
-    // Draw floating tech symbols (programming, AI, OS, data analytics)
-    for (let p of particles) {
-      ctx.font = `${p.size}px 'Segoe UI Emoji', 'Fira Code', monospace`;
-      ctx.shadowBlur = 9;
-      ctx.shadowColor = '#0cf';
-      ctx.globalAlpha = p.alpha + Math.sin(Date.now() * 0.003 + p.x) * 0.2;
-      ctx.fillStyle = `rgba(100, 210, 255, ${0.7 + Math.sin(Date.now() * 0.005) * 0.2})`;
-      ctx.fillText(p.symbol, p.x, p.y);
-      ctx.globalAlpha = 1;
-    }
-    ctx.shadowBlur = 0;
-    // additional AI / data stream lines (small moving dash lines)
-    ctx.beginPath();
-    for (let i = 0; i < 35; i++) {
-      const t = (Date.now() * 0.002 + i) % 300;
-      const x1 = (width * (i / 35)) % width;
-      const y1 = (height * 0.3 + Math.sin(Date.now() * 0.002 + i) * 30);
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x1 + 20, y1 + (Math.sin(Date.now() * 0.004 + i) * 12));
-      ctx.strokeStyle = `rgba(0, 220, 255, 0.4)`;
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-    }
-  }
-  
-  function updatePositions() {
-    for (let node of nodes) {
-      node.x += node.vx;
-      node.y += node.vy;
-      if (node.x < 0) node.x = width;
-      if (node.x > width) node.x = 0;
-      if (node.y < 0) node.y = height;
-      if (node.y > height) node.y = 0;
-    }
-    for (let p of particles) {
-      p.x += p.speedX;
-      p.y += p.speedY;
-      if (p.x > width + 40) p.x = -40;
-      if (p.x < -40) p.x = width + 40;
-      if (p.y > height + 40) p.y = -40;
-      if (p.y < -40) p.y = height + 40;
-    }
-  }
-  
-  function animateBackground() {
-    updatePositions();
-    drawNetworkAndTech();
-    animationId = requestAnimationFrame(animateBackground);
-  }
-  
-  window.addEventListener('resize', () => {
-    resizeCanvas();
-  });
-  
-  resizeCanvas();
-  animateBackground();
-  
-  // ----- GLITTER & SPARKLES: dynamic glittering blue particles (extra visual magic)
-  const sparkleContainer = document.body;
-  function createSparkle() {
-    const spark = document.createElement('div');
-    spark.classList.add('sparkle');
-    const size = 3 + Math.random() * 8;
-    spark.style.width = size + 'px';
-    spark.style.height = size + 'px';
-    spark.style.left = Math.random() * window.innerWidth + 'px';
-    spark.style.top = Math.random() * window.innerHeight + 'px';
-    spark.style.animationDuration = 0.8 + Math.random() * 1.5 + 's';
-    spark.style.animationDelay = Math.random() * 0.5 + 's';
-    spark.style.background = `radial-gradient(circle, #00ffff, #0066ff)`;
-    spark.style.boxShadow = `0 0 12px #33ccff`;
-    sparkContainer.appendChild(spark);
-    setTimeout(() => {
-      spark.remove();
-    }, 1500);
-  }
-  
-  setInterval(() => {
-    if (document.visibilityState === 'visible') {
-      for (let i = 0; i < 5; i++) {
-        createSparkle();
-      }
-    }
-  }, 380);
-  
-  // additional glitter drops on hover sections
-  const allSections = document.querySelectorAll('.section, header, nav');
-  allSections.forEach(section => {
-    section.addEventListener('mouseenter', (e) => {
-      for (let i = 0; i < 8; i++) {
-        setTimeout(() => createSparkle(), i * 20);
-      }
-    });
-  });
-  
-  // ---------- BLACK MODE TOGGLE (preserves all content, only theme) ----------
-  function toggleBlackMode() {
-    document.body.classList.toggle('black-mode');
-    const btn = document.querySelector('.toggle-btn');
-    if (document.body.classList.contains('black-mode')) {
-      btn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
-    } else {
-      btn.innerHTML = '<i class="fas fa-moon"></i> Black Mode';
-    }
-  }
-  
-  // Also ensure canvas background not interfering with black mode (canvas always visible but colors adapt)
-  // extra random initial sparkles
-  for (let i = 0; i < 30; i++) {
-    setTimeout(() => createSparkle(), i * 100);
-  }
-  
-  // ensure that no original text is changed, only visual upgrade, preserve all projects, skills, etc.
-  // additional drawing - data analytics nodes: small rotating rings (optional) but everything works.
-  setInterval(() => {
-    if (canvas && ctx) {
-      // dynamic light pulse effect on nodes
-      for (let i = 0; i < nodes.length; i++) {
-        if (Math.random() < 0.05) {
-          const node = nodes[i];
-          ctx.beginPath();
-          ctx.arc(node.x, node.y, node.radius + 5, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(0, 255, 200, 0.3)`;
-          ctx.fill();
-        }
-      }
-    }
-  }, 500);
-</script>
 </body>
 </html>
-
-
 
 
 
